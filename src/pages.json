@@ -1,0 +1,55 @@
+{
+	"pages": [
+		{
+			"path": "pages/index/index",
+			"style": {
+				"navigationBarTitleText": "宝宝识字",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path": "pages/learn/learn",
+			"style": {
+				"navigationBarTitleText": "学习汉字"
+			}
+		},
+		{
+			"path": "pages/game/game",
+			"style": {
+				"navigationBarTitleText": "识字游戏"
+			}
+		},
+		{
+			"path": "pages/profile/profile",
+			"style": {
+				"navigationBarTitleText": "学习记录"
+			}
+		}
+	],
+	"globalStyle": {
+		"navigationBarTextStyle": "white",
+		"navigationBarTitleText": "宝宝识字",
+		"navigationBarBackgroundColor": "#FF6B6B",
+		"backgroundColor": "#FFF9E6"
+	},
+	"tabBar": {
+		"color": "#999999",
+		"selectedColor": "#FF6B6B",
+		"borderStyle": "black",
+		"backgroundColor": "#ffffff",
+		"list": [
+			{
+				"pagePath": "pages/index/index",
+				"text": "首页"
+			},
+			{
+				"pagePath": "pages/game/game",
+				"text": "游戏"
+			},
+			{
+				"pagePath": "pages/profile/profile",
+				"text": "我的"
+			}
+		]
+	}
+}
