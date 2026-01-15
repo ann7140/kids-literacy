@@ -6,7 +6,7 @@
       <view class="welcome-section">
         <text class="welcome-text">欢迎来到</text>
         <text class="app-title">宝宝识字乐园</text>
-        <text class="subtitle">轻松学汉字，快乐每一天</text>
+        <text class="subtitle">小学常用汉字 · 由简到难</text>
       </view>
     </view>
 
@@ -18,8 +18,8 @@
       </view>
       <view class="stat-divider"></view>
       <view class="stat-item">
-        <text class="stat-number">{{ progress.streakDays }}</text>
-        <text class="stat-label">连续天数</text>
+        <text class="stat-number">{{ totalChars }}</text>
+        <text class="stat-label">汉字总数</text>
       </view>
       <view class="stat-divider"></view>
       <view class="stat-item">
@@ -30,7 +30,10 @@
 
     <!-- 分类学习入口 -->
     <view class="section">
-      <view class="section-title">选择学习内容</view>
+      <view class="section-header">
+        <text class="section-title">选择学习内容</text>
+        <text class="section-sub">{{ categories.length }}个分类</text>
+      </view>
       <view class="category-grid">
         <view 
           v-for="category in categories" 
@@ -41,7 +44,7 @@
         >
           <text class="category-icon">{{ category.icon }}</text>
           <text class="category-name">{{ category.name }}</text>
-          <text class="category-count">{{ getCharCount(category.id) }}个汉字</text>
+          <text class="category-count">{{ getCharCount(category.id) }}字</text>
         </view>
       </view>
     </view>
@@ -64,13 +67,14 @@
 </template>
 
 <script>
-import { characterCategories, characters } from '@/data/characters.js'
+import { characterCategories, characters, getStatistics } from '@/data/characters.js'
 import { getProgress } from '@/utils/storage.js'
 
 export default {
   data() {
     return {
       categories: characterCategories,
+      totalChars: 0,
       progress: {
         learnedChars: [],
         masteredChars: [],
@@ -80,10 +84,15 @@ export default {
   },
   onShow() {
     this.loadProgress()
+    this.loadStats()
   },
   methods: {
     loadProgress() {
       this.progress = getProgress()
+    },
+    loadStats() {
+      const stats = getStatistics()
+      this.totalChars = stats.total
     },
     getCharCount(categoryId) {
       return characters[categoryId]?.length || 0
@@ -116,7 +125,7 @@ export default {
 
 .header {
   position: relative;
-  padding: 120rpx 40rpx 60rpx;
+  padding: 100rpx 40rpx 50rpx;
   overflow: hidden;
 }
 
@@ -125,7 +134,7 @@ export default {
   top: -100rpx;
   left: -50rpx;
   right: -50rpx;
-  height: 400rpx;
+  height: 380rpx;
   background: linear-gradient(135deg, #FF6B6B 0%, #FFE66D 100%);
   border-radius: 0 0 50% 50%;
   transform: scaleX(1.5);
@@ -139,14 +148,14 @@ export default {
 
 .welcome-text {
   display: block;
-  font-size: 28rpx;
+  font-size: 26rpx;
   color: rgba(255, 255, 255, 0.9);
-  margin-bottom: 10rpx;
+  margin-bottom: 8rpx;
 }
 
 .app-title {
   display: block;
-  font-size: 56rpx;
+  font-size: 52rpx;
   font-weight: bold;
   color: #FFFFFF;
   text-shadow: 2rpx 2rpx 4rpx rgba(0, 0, 0, 0.1);
@@ -154,17 +163,17 @@ export default {
 
 .subtitle {
   display: block;
-  font-size: 26rpx;
+  font-size: 24rpx;
   color: rgba(255, 255, 255, 0.85);
-  margin-top: 16rpx;
+  margin-top: 12rpx;
 }
 
 .stats-card {
   display: flex;
   justify-content: space-around;
   align-items: center;
-  margin: -40rpx 30rpx 30rpx;
-  padding: 40rpx 20rpx;
+  margin: -30rpx 30rpx 20rpx;
+  padding: 32rpx 20rpx;
   background: #FFFFFF;
   border-radius: 24rpx;
   box-shadow: 0 8rpx 30rpx rgba(255, 107, 107, 0.15);
@@ -180,38 +189,54 @@ export default {
 }
 
 .stat-number {
-  font-size: 48rpx;
+  font-size: 44rpx;
   font-weight: bold;
   color: #FF6B6B;
 }
 
 .stat-label {
-  font-size: 24rpx;
+  font-size: 22rpx;
   color: #999;
-  margin-top: 8rpx;
+  margin-top: 6rpx;
 }
 
 .stat-divider {
   width: 2rpx;
-  height: 60rpx;
+  height: 50rpx;
   background: #EEE;
 }
 
 .section {
-  padding: 30rpx;
+  padding: 24rpx 30rpx;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
 }
 
 .section-title {
-  font-size: 32rpx;
+  font-size: 30rpx;
   font-weight: bold;
   color: #333;
-  margin-bottom: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.section-sub {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.section-header .section-title {
+  margin-bottom: 0;
 }
 
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20rpx;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16rpx;
 }
 
 .category-card {
@@ -219,8 +244,8 @@ export default {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 30rpx 16rpx;
-  border-radius: 20rpx;
+  padding: 24rpx 8rpx;
+  border-radius: 16rpx;
   transition: transform 0.2s;
 }
 
@@ -229,25 +254,25 @@ export default {
 }
 
 .category-icon {
-  font-size: 48rpx;
-  margin-bottom: 12rpx;
+  font-size: 40rpx;
+  margin-bottom: 8rpx;
 }
 
 .category-name {
-  font-size: 28rpx;
+  font-size: 24rpx;
   font-weight: bold;
   color: #FFF;
-  margin-bottom: 6rpx;
+  margin-bottom: 4rpx;
 }
 
 .category-count {
-  font-size: 22rpx;
+  font-size: 20rpx;
   color: rgba(255, 255, 255, 0.85);
 }
 
 .quick-actions {
   display: flex;
-  gap: 24rpx;
+  gap: 20rpx;
 }
 
 .action-btn {
@@ -256,8 +281,8 @@ export default {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 40rpx 20rpx;
-  border-radius: 24rpx;
+  padding: 32rpx 20rpx;
+  border-radius: 20rpx;
   transition: transform 0.2s;
 }
 
@@ -274,12 +299,12 @@ export default {
 }
 
 .action-icon {
-  font-size: 56rpx;
-  margin-bottom: 16rpx;
+  font-size: 48rpx;
+  margin-bottom: 12rpx;
 }
 
 .action-text {
-  font-size: 30rpx;
+  font-size: 28rpx;
   font-weight: bold;
   color: #FFF;
 }
